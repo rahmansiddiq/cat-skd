@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3a5ccc">
+<meta name="theme-color" content="#1e4f47">
 <title>Simulasi CAT SKD CPNS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -19,9 +19,9 @@
    PICTURE: grafik tren skor dengan garis ambang 311 di beranda; layar ujian bergaya CAT
    COLOUR+TYPE: dasar putih/abu sangat muda, aksen koral-biru-toska-kuning lembut; Plus Jakarta Sans
    LAYOUT: laptop = sidebar kiri + konten; HP = bar atas ringkas + navigasi bawah */
-:root{color-scheme:light dark;--bg:light-dark(#f5f6fa,#0e1117);--card:light-dark(#fff,#161a22);--ink:light-dark(#1d2433,#e8ebf2);--mut:light-dark(#667085,#98a2b3);--line:light-dark(#e8ebf1,#252b36);--soft:light-dark(#f2f4f8,#1c212b);
---pri:light-dark(#3a5ccc,#8aa4ff);--prit:light-dark(#eaefff,#1d2541);
---twk:light-dark(#e0484e,#ff8a8e);--twkt:light-dark(#fdeeee,#3a1e22);--tiu:light-dark(#3a5ccc,#8aa4ff);--tiut:light-dark(#eaefff,#1d2541);--tkp:light-dark(#0e9f8b,#41d1bc);--tkpt:light-dark(#e2f6f2,#112f2b);
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f3,#0d1312);--card:light-dark(#fff,#151d1b);--ink:light-dark(#16241f,#e6efec);--mut:light-dark(#6a7773,#94a6a0);--line:light-dark(#e5eae8,#23302c);--soft:light-dark(#f1f4f3,#1b2522);
+--pri:light-dark(#1e4f47,#62c4ab);--prit:light-dark(#e4efec,#16302b);--deep:#1e4f47;--deep2:#143a34;
+--twk:light-dark(#d99a06,#f2bd3c);--twkt:light-dark(#fdf3dc,#36290d);--tiu:light-dark(#1e4f47,#62c4ab);--tiut:light-dark(#e4efec,#16302b);--tkp:light-dark(#2a9d5c,#55d08a);--tkpt:light-dark(#e3f5ea,#123222);
 --amb:light-dark(#d98b00,#f5b93a);--ambt:light-dark(#fff4dc,#382c12);--ok:light-dark(#18945a,#4cc98a);--bad:light-dark(#d7373f,#ff7a80);--fd:"Plus Jakarta Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -118,7 +118,7 @@ body.inexam .main{max-width:none;padding:0}
 @media(max-width:700px){.cta{grid-template-columns:minmax(0,1fr)}.ct{min-height:0;grid-template-columns:auto 1fr;column-gap:12px}.ct .ic{grid-row:span 2;margin:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-beranda">
- <div class="hello"><div><p class="mut" style="margin:0" id="hDate"></p><h1 id="hHi">Halo!</h1></div><p class="mut sm" style="margin:0;max-width:42ch" id="hMot"></p></div>
+ <div class="hello card"><div class="hw"><h1 id="hHi">Halo!</h1><p class="mut sm" style="margin:2px 0 0" id="hDate"></p></div><p class="mut sm hm" id="hMot"></p><button class="btn hgo" data-go="sim"><span data-ic="play"></span>Mulai simulasi SKD</button></div>
  <div class="cta">
   <button class="ct c1" data-go="sim"><span class="ic" data-ic="play"></span><b>Simulasi SKD</b><span>110 soal · 100 menit, format resmi</span></button>
   <button class="ct c2" data-go="sub"><span class="ic" data-ic="target"></span><b>Latihan materi</b><span>Fokus pada satu jenis soal</span></button>
@@ -405,6 +405,55 @@ body.inexam .main{max-width:none;padding:0}
 </div>
 </div>
 
+<style>
+/* ===== Tampilan gaya dashboard ujian: hijau teal tua, kartu putih bersih, kartu sorotan gelap ===== */
+.card{border-radius:20px;box-shadow:0 1px 2px #0f2a2408,0 10px 28px -18px #0f2a2440}
+button{border-radius:12px}
+.btn{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme=dark] .btn{background:var(--pri);border-color:var(--pri);color:#0d1312}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--pri);border-color:var(--pri);color:#0d1312}}
+.brand i{background:var(--deep);border-radius:12px}
+.av{background:var(--deep)}
+.nav a.on{background:var(--prit);color:var(--pri)}
+.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 20px;padding:20px 22px}
+.hello h1{font-size:clamp(21px,2.6vw,28px)}
+.hello .hm{margin:0;max-width:52ch;grid-column:1}
+.hgo{grid-column:2;grid-row:1/span 2;min-height:50px;padding:0 22px;display:inline-flex;align-items:center;gap:8px;border-radius:14px}
+.hgo span{display:grid}.hgo svg{width:18px;height:18px}
+.ct{border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px #0f2a2408,0 10px 28px -18px #0f2a2440}
+.ct.c1{background:radial-gradient(90% 120% at 100% 0%,#2f6b60 0%,transparent 60%),linear-gradient(150deg,var(--deep),var(--deep2));border:0;color:#fff;position:relative;overflow:hidden}
+.ct.c1::after{content:"";position:absolute;right:-26px;bottom:-26px;width:110px;height:110px;border-radius:50%;border:14px solid #ffffff14}
+.ct.c1 b,.ct.c1 span{color:#fff}.ct.c1 span{opacity:.8}.ct.c1 .ic{background:#ffffff1f;color:#fff}
+.c2 .ic{background:var(--tkpt);color:var(--tkp)}.c3 .ic{background:var(--twkt);color:var(--twk)}
+.c2,.c3{color:var(--ink)}
+.st{padding:16px 18px;display:grid;gap:2px}
+.st .si{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px}
+.st .si svg{width:17px;height:17px}
+.st b{color:var(--ink);font-size:28px}
+.ch h3{font-size:16px}
+#tipDay{background:radial-gradient(80% 140% at 100% 0%,#2f6b60 0%,transparent 60%),linear-gradient(150deg,var(--deep),var(--deep2));color:#e9f3f0;border:0}
+#tipDay h3{color:#fff}#tipDay a{color:#fff!important;background:#ffffff1f;padding:6px 12px;border-radius:999px;text-decoration:none}
+#tipDay b,#tipDay strong{color:#fff}
+.trk{height:8px;border-radius:99px}.trk u{border-radius:99px}
+.wk{border-radius:14px}
+.mode{border-radius:16px}
+.mode:has(input:checked){border-color:var(--deep);background:var(--prit)}
+.fld input,.fld select{border-radius:14px}
+.tmr{background:var(--deep);color:#fff;border-radius:14px}
+.opt{border-radius:14px}.opt.sel{border-color:var(--pri)}
+.grid button{border-radius:10px}
+.grid .a{background:var(--pri);border-color:var(--pri)}
+.resume{border-radius:16px}
+.bnav{box-shadow:0 -10px 24px -18px #0f2a2466}
+.bnav a.on{color:var(--pri)}
+.bnav a.on svg{background:var(--prit);border-radius:10px;padding:3px;width:30px;height:26px;margin:-2px 0}
+@media(max-width:900px){.mtop{background:var(--bg);border-bottom:0}}
+@media(max-width:700px){
+ .hello{grid-template-columns:minmax(0,1fr);padding:18px}
+ .hgo{grid-column:1;grid-row:auto;width:100%;justify-content:center;margin-top:8px}
+ .stats{gap:10px}.st b{font-size:24px}
+}
+</style>
 <nav class="bnav" id="bnav"></nav>
 
 <style>
@@ -501,7 +550,7 @@ function renderHome(){
  const jam=d.getHours();$("hHi").textContent=`Selamat ${jam<11?"pagi":jam<15?"siang":jam<19?"sore":"malam"}, ${n}`;
  $("hMot").textContent=MOT[d.getDate()%MOT.length];
  const best=h.length?Math.max(...h.map(x=>x.tot)):0,avg=h.length?Math.round(h.slice(0,5).reduce((a,x)=>a+x.tot,0)/Math.min(5,h.length)):0,lulus=h.filter(x=>x.ok).length,soal=h.reduce((a,x)=>a+(x.n||0),0);
- $("stats").innerHTML=[["Tes selesai",h.length,"var(--pri)"],["Nilai terbaik",best||"–","var(--tkp)"],["Rata-rata 5 terakhir",avg||"–","var(--amb)"],["Soal dikerjakan",soal.toLocaleString("id-ID"),"var(--twk)"]].map(([t,v,c])=>`<div class="card st"><span>${t}</span><b style="color:${c}">${v}</b></div>`).join("");
+ $("stats").innerHTML=[["Tes selesai",h.length,"var(--pri)","clock"],["Nilai terbaik",best||"–","var(--tkp)","target"],["Rata-rata 5 terakhir",avg||"–","var(--twk)","bolt"],["Soal dikerjakan",soal.toLocaleString("id-ID"),"var(--pri)","book"]].map(([t,v,c,k])=>`<div class="card st"><span class="si" style="color:${c};background:color-mix(in srgb,${c} 14%,transparent)">${IC[k]?ic(k):""}</span><span>${t}</span><b>${v}</b></div>`).join("");
  // trend
  const sims=h.filter(x=>x.full||x.maxT===550).slice(0,12).reverse();
  if(sims.length<2){$("trendBox").innerHTML=`<div class="empty">Kerjakan minimal 2 simulasi atau try out untuk melihat grafik perkembangan.</div>`}
